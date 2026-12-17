@@ -20,7 +20,7 @@ Arduino host library for the Gravity ADS122C14 8-channel 24-bit ADC module, SKU 
 ## Summary
 
 * Reads 8 single-ended channels or 4 differential pairs from the module firmware cache. The module converts continuously at 500 SPS. A full single-ended update takes a few tens of milliseconds.
-* Gravity I2C address 0x3B-0x3E when GPIO2 is low. UART RTU address 0x32 at 115200 8N1 when GPIO2 is high.
+* Set the mode switch to I2C and match the address switch. The default I2C address is 0x3E, range 0x3B-0x3E. Set the mode switch to UART for RTU address 0x32 at 115200 8N1.
 * Converts a raw code to terminal voltage with the on-board 100 kΩ / 24.9 kΩ divider and the 2.5 V reference.
 
 ## Installation
@@ -34,9 +34,9 @@ Arduino host library for the Gravity ADS122C14 8-channel 24-bit ADC module, SKU 
   /**
    * @fn DFRobot_ADS122C14
    * @brief I2C constructor.
-   * @param i2cAddr 7-bit address 0x3B-0x3E from the ADDR dial. Default 0x3B.
+   * @param i2cAddr 7-bit address 0x3B-0x3E from the address switch. Default 0x3E.
    * @param pWire TwoWire instance. begin() calls Wire.begin().
-   * @n Use this constructor when module GPIO2 is low.
+   * @n Use this constructor when the mode switch is set to I2C.
    */
   DFRobot_ADS122C14(uint8_t i2cAddr = I2C_ADDRESS_DEFAULT, TwoWire *pWire = &Wire);
 
@@ -54,9 +54,9 @@ Arduino host library for the Gravity ADS122C14 8-channel 24-bit ADC module, SKU 
    * @fn begin
    * @brief Verify PID and VID on the module firmware registers.
    * @return 0 on success, -1 on failure.
-   * @n Use the I2C constructor when module GPIO2 is low, and the UART constructor when GPIO2 is high.
-   * @n I2C address is 0x3B-0x3E from the ADDR dial. UART is 115200 8N1, unit ID 0x32.
-   * @n begin() opens I2C or UART. A non-zero return means the bus, address, or mode strap does not match.
+   * @n Use the I2C constructor when the mode switch is set to I2C, and the UART constructor when it is set to UART.
+   * @n The I2C address must match the address switch. Default is 0x3E. UART is 115200 8N1, unit ID 0x32.
+   * @n begin() opens I2C or UART. A non-zero return means the bus, address, or mode switch does not match.
    */
   int8_t begin(void);
 
@@ -95,7 +95,7 @@ Arduino host library for the Gravity ADS122C14 8-channel 24-bit ADC module, SKU 
   /**
    * @fn getFirmwareVersion
    * @brief Read the firmware version register.
-   * @return Input register 0x0003. 0x0930 means V0.9.3.0. 0 when the read fails.
+   * @return Input register 0x0003. 0x1000 means V1.0.0.0. 0 when the read fails.
    * @n Each hex digit is one field. 0x1000 means V1.0.0.0.
    */
   uint16_t getFirmwareVersion(void);

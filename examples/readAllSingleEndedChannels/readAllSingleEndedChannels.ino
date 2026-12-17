@@ -3,7 +3,7 @@
  * @brief Read AIN0 through AIN7 raw codes and terminal voltages.
  * @n Keep I2C_COMMUNICATION for I2C. Comment that line out for UART.
  * @n V = code / 8388607 * 2.5 * (100 + 24.9) / 24.9. Raw codes are printed in hex.
- * @n I2C: GPIO2 low, address 0x3B. UART: GPIO2 high, address 0x32, 115200 8N1.
+ * @n I2C: set the mode switch to I2C, address switch at 0x3E. UART: set the mode switch to UART, address 0x32, 115200 8N1.
  * @n Connect GND to GND. VCC is 3.3 V or 5 V per the module.
  * @copyright Copyright (c) 2026 DFRobot Co.Ltd (https://www.dfrobot.com)
  * @license The MIT License (MIT)
@@ -38,7 +38,7 @@ DFRobot_ADS122C14 adc(DFRobot_ADS122C14::RTU_ADDRESS_DEFAULT, &DFRSerial, 115200
 void setup() {
   Serial.begin(115200);
   if (adc.begin() != 0) {
-    Serial.println(F("begin failed: check wiring, GPIO2 mode and address"));
+    Serial.println(F("begin failed: check wiring, mode switch and address"));
     while (1) {
       delay(1000);
     }

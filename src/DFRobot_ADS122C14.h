@@ -26,7 +26,7 @@ public:
 
   static const uint16_t DEVICE_PID = 0x1322;
   static const uint16_t DEVICE_VID = 0x3343;
-  static const uint8_t I2C_ADDRESS_DEFAULT = 0x3B;
+  static const uint8_t I2C_ADDRESS_DEFAULT = 0x3E;
   static const uint8_t RTU_ADDRESS_DEFAULT = 0x32;
 
   /**
@@ -53,9 +53,9 @@ public:
   /**
    * @fn DFRobot_ADS122C14
    * @brief I2C constructor.
-   * @param i2cAddr 7-bit address 0x3B-0x3E from the ADDR dial. Default 0x3B.
+   * @param i2cAddr 7-bit address 0x3B-0x3E from the address switch. Default 0x3E.
    * @param pWire TwoWire instance. begin() calls Wire.begin().
-   * @n Use this constructor when module GPIO2 is low.
+   * @n Use this constructor when the mode switch is set to I2C.
    */
   DFRobot_ADS122C14(uint8_t i2cAddr = I2C_ADDRESS_DEFAULT, TwoWire *pWire = &Wire);
 
@@ -67,7 +67,7 @@ public:
    * @param baud Module baud rate. Factory setting is 115200.
    * @param rxPin ESP32 RX pin. -1 selects GPIO16.
    * @param txPin ESP32 TX pin. -1 selects GPIO17.
-   * @n Use this constructor when module GPIO2 is high.
+   * @n Use this constructor when the mode switch is set to UART.
    */
   DFRobot_ADS122C14(uint8_t deviceAddr, HardwareSerial *s, uint32_t baud, int8_t rxPin = -1, int8_t txPin = -1);
 
@@ -86,9 +86,9 @@ public:
    * @fn begin
    * @brief Verify PID and VID on the module firmware registers.
    * @return 0 on success, -1 on failure.
-   * @n Use the I2C constructor when module GPIO2 is low, and the UART constructor when GPIO2 is high.
-   * @n I2C address is 0x3B-0x3E from the ADDR dial. UART is 115200 8N1, unit ID 0x32.
-   * @n begin() opens I2C or UART. A non-zero return means the bus, address, or mode strap does not match.
+   * @n Use the I2C constructor when the mode switch is set to I2C, and the UART constructor when it is set to UART.
+   * @n The I2C address must match the address switch. Default is 0x3E. UART is 115200 8N1, unit ID 0x32.
+   * @n begin() opens I2C or UART. A non-zero return means the bus, address, or mode switch does not match.
    */
   int8_t begin(void);
 
@@ -128,7 +128,7 @@ public:
    * @fn getFirmwareVersion
    * @brief Read the firmware version register.
    * @return Input register 0x0003. 0 when the read fails.
-   * @n Each hex digit is one field. 0x0930 means V0.9.3.0. 0x1000 means V1.0.0.0.
+   * @n Each hex digit is one field. 0x1000 means V1.0.0.0.
    */
   uint16_t getFirmwareVersion(void);
 

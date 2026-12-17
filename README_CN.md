@@ -20,7 +20,7 @@ Gravity ADS122C14 八通道 24 位 ADC 模块（SKU DFR1322）的 Arduino 主机
 ## 概述
 
 * 从模块固件缓存读取 8 路单端或 4 路差分。模块以 500 SPS 连续转换，单端一轮大约几十毫秒。
-* GPIO2 为低时走 Gravity I2C，地址 0x3B–0x3E。GPIO2 为高时走 UART RTU，地址 0x32，115200 8N1。
+* 模式拨码拨到 I2C，地址拨码与程序一致。默认 I2C 地址是 0x3E，范围 0x3B–0x3E。拨到 UART 时走 UART RTU，地址 0x32，115200 8N1。
 * 用板上 100 kΩ / 24.9 kΩ 分压和 2.5 V 基准，把原始码换算成端子电压。
 
 ## 库安装
@@ -34,9 +34,9 @@ Gravity ADS122C14 八通道 24 位 ADC 模块（SKU DFR1322）的 Arduino 主机
   /**
    * @fn DFRobot_ADS122C14
    * @brief I2C 构造。
-   * @param i2cAddr 地址拨码决定的 7 位地址 0x3B-0x3E，默认 0x3B。
+   * @param i2cAddr 地址拨码决定的 7 位地址 0x3B-0x3E，默认 0x3E。
    * @param pWire TwoWire 实例。begin() 里会调用 Wire.begin()。
-   * @n 模块 GPIO2 为低时使用这个构造。
+   * @n 模式拨码拨到 I2C 时使用这个构造。
    */
   DFRobot_ADS122C14(uint8_t i2cAddr = I2C_ADDRESS_DEFAULT, TwoWire *pWire = &Wire);
 
@@ -54,8 +54,8 @@ Gravity ADS122C14 八通道 24 位 ADC 模块（SKU DFR1322）的 Arduino 主机
    * @fn begin
    * @brief 核对模块固件寄存器中的 PID 和 VID。
    * @return 成功返回 0，失败返回 -1。
-   * @n GPIO2 为低时用 I2C 构造，为高时用 UART 构造。
-   * @n I2C 地址由拨码决定，范围 0x3B-0x3E。UART 为 115200 8N1，从站 0x32。
+   * @n 模式拨码拨到 I2C 时用 I2C 构造，拨到 UART 时用 UART 构造。
+   * @n I2C 地址要和地址拨码一致，默认 0x3E。UART 为 115200 8N1，从站 0x32。
    * @n begin() 会打开 I2C 或 UART。返回非 0 表示总线、地址或模式拨码不一致。
    */
   int8_t begin(void);
@@ -95,7 +95,7 @@ Gravity ADS122C14 八通道 24 位 ADC 模块（SKU DFR1322）的 Arduino 主机
   /**
    * @fn getFirmwareVersion
    * @brief 读取固件版本寄存器。
-   * @return 输入寄存器 0x0003。0x0930 表示 V0.9.3.0。读取失败时为 0。
+   * @return 输入寄存器 0x0003。0x1000 表示 V1.0.0.0。读取失败时为 0。
    * @n 每个十六进制位是一段。0x1000 表示 V1.0.0.0。
    */
   uint16_t getFirmwareVersion(void);
